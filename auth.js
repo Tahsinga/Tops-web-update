@@ -52,7 +52,7 @@ function login(req, body) {
 	if (fails.length >= 100 || fails.filter(f => f.ip === ip).length >= 10) return { status: 429, error: 'Too many tries. Wait 15 minutes and try again.' };
 	const { username, password } = body || {};
 	const good = typeof password === 'string' && password.length <= 200 && same(hash(password, acc.salt), acc.hash);
-	if (!good || !same(String(username).trim(), acc.username)) { fails.push({ ip, at: Date.now() }); return { status: 401, error: 'Wrong username or password.' }; }
+	if (!good || !same(String(username).trim().toLowerCase(), acc.username.toLowerCase())) { fails.push({ ip, at: Date.now() }); return { status: 401, error: 'Wrong username or password.' }; }
 	fails = fails.filter(f => f.ip !== ip);
 	const until = Date.now() + HOURS * 3600 * 1000;
 	return { status: 200, cookie: cookie(req, `${until}.${sign(acc, until)}`, HOURS * 3600) };
