@@ -1,236 +1,115 @@
-function initMain() {
-    // Slider Functionality
-    let currentSlide = 0;
-    const slideContainer = document.querySelector('.slides-container');
-    const slides = document.querySelectorAll('.slide');
-    const indicators = document.querySelectorAll('.indicator');
+// Site behaviour: saved content, menu, hero tour, scroll reveals, quote form.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function updateSlider() {
-        if (slideContainer) {
-            slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+  // ---------- saved content (shared with editor.js through window.TOPS) ----------
+  const PRE = 'v2:';
+  const TOPS = window.TOPS = { saved: {}, PRE };
+  const safeImg = s => {
+    s = String(s || '').replace(/\\/g, '/').replace(/^https?:\/\/localhost(:\d+)?/, '');
+    return /^(\/(?!\/)|https:\/\/|data:image\/(png|jpe?g|webp|gif);)/.test(s) ? s : '';
+  };
+  const parse = (key, fallback) => { try { return JSON.parse(TOPS.saved[PRE + key]) || fallback; } catch { return fallback; } };
 
-            // Update indicators
-            indicators.forEach((indicator, index) => {
-                indicator.classList.toggle('active', index === currentSlide);
-            });
-        }
-    }
+  const cardData = root => $$('.project, .project-card', root).map(c => ({
+    title: $('h3, h4', c)?.textContent.trim() || '',
+    desc: $('p', c)?.textContent.trim() || '',
+    img: safeImg($('img', c)?.getAttribute('src')).replace(/^\/static\/images\/recent_projects\/([\w-]+)\.\w+$/, '/static/images/web/$1.jpg')
+  }));
+  const oldDoc = key => TOPS.saved[key] && new DOMParser().parseFromString(TOPS.saved[key], 'text/html');
 
-    function nextSlide() {
-        if (slides.length > 0) {
-            currentSlide = (currentSlide + 1) % slides.length;
-            updateSlider();
-        }
-    }
+  // Projects saved by the old admin were stored as HTML; read them so nothing is lost.
+  const grid = $('#project-grid');
+  const builtIn = grid ? cardData(grid) : [];
+  TOPS.projects = () => {
+    const list = parse('projects', null);
+    if (Array.isArray(list)) return list;
+    const old = oldDoc('projects-grid-desktop');
+    return old ? cardData(old) : builtIn;
+  };
+  TOPS.hidden = () => {
+    const list = parse('hidden', null);
+    if (Array.isArray(list)) return list;
+    const old = oldDoc('services-grid-desktop');
+    if (!old) return [];
+    const kept = $$('[data-url]', old).map(b => b.dataset.url);
+    return ['cctv', 'electric_fence', 'gate_automation', 'access_control', 'vehicle_tracking', 'video_audio_intercom'].filter(id => !kept.includes(id + '.html'));
+  };
+  TOPS.renderProjects = list => {
+    if (!grid) return;
+    grid.replaceChildren(...list.map(p => {
+      const f = document.createElement('figure'), i = new Image(), c = document.createElement('figcaption'), h = document.createElement('h3'), d = document.createElement('p');
+      f.className = 'project in';
+      i.loading = 'lazy'; i.src = safeImg(p.img); i.alt = p.title;
+      h.textContent = p.title; d.textContent = p.desc;
+      c.append(h, d); f.append(i, c);
+      return f;
+    }));
+    $('#projects').hidden = !list.length;
+  };
+  TOPS.renderHidden = ids => {
+    $$('[data-service]').forEach(e => { e.hidden = ids.includes(e.dataset.service); });
+    // With a service hidden the mosaic would have a hole, so its tiles share each row instead.
+    $$('.mosaic').forEach(g => { if ($('.big', g)) g.classList.toggle('even', $$('.mo', g).some(x => x.hidden)); });
+  };
 
-    function prevSlide() {
-        if (slides.length > 0) {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            updateSlider();
-        }
-    }
+  const intl = s => s.replace(/\D/g, '').replace(/^0/, '263');
+  const valueOf = key => $(`[data-edit="${key}"]`)?.textContent.trim() || '';
+  TOPS.links = () => $$('[data-link]').forEach(a => {
+    const [kind, key] = a.dataset.link.split(':'), v = valueOf(key);
+    if (v) a.href = kind === 'tel' ? 'tel:+' + intl(v) : kind === 'wa' ? 'https://wa.me/' + intl(v) : 'mailto:' + v;
+  });
+  TOPS.ready = fetch('/api/content').then(r => r.json()).then(data => {
+    TOPS.saved = data.text || {};
+    $$('[data-edit]').forEach(e => { const v = TOPS.saved[PRE + 't:' + e.dataset.edit]; if (typeof v === 'string') { e.dataset.original ??= e.textContent; e.textContent = v; } });
+    $$('[data-img]').forEach(e => { const v = safeImg(TOPS.saved[PRE + 'i:' + e.dataset.img]); if (v) e.src = v; });
+    if (TOPS.saved[PRE + 'projects'] || TOPS.saved['projects-grid-desktop']) TOPS.renderProjects(TOPS.projects());
+    TOPS.renderHidden(TOPS.hidden());
+    TOPS.links();
+  }).catch(() => {}); // the pages already hold the standard content
 
-    function goToSlide(index) {
-        currentSlide = index;
-        updateSlider();
-    }
+  // ---------- menu ----------
+  const nav = $('.nav'), btn = $('.menu-btn');
+  const menu = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => menu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('nav a, [data-admin-login]')) menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+  $$('nav a', nav).forEach(a => { if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current', 'page'); });
+  $$('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });
 
-    // Indicator click handlers
-    indicators.forEach(indicator => {
-        indicator.addEventListener('click', function() {
-            const slideIndex = parseInt(this.getAttribute('data-slide'));
-            goToSlide(slideIndex);
-        });
+  // ---------- hero tour: each stop plays its own animation ----------
+  const svg = $('.scene');
+  if (svg) {
+    const spots = $$('.spot', svg), order = ['cctv', 'gate', 'fence', 'starlink', 'vehicle', 'intercom', 'access'];
+    const size = () => spots.forEach(s => {
+      const w = $('text', s).getComputedTextLength() + 34, r = $('rect', s), f = parseFloat(getComputedStyle($('text', s)).fontSize);
+      r.setAttribute('x', -w / 2); r.setAttribute('width', w); r.setAttribute('height', f + 22); r.setAttribute('y', -f - 22);
+      $('text', s).setAttribute('y', -f * .3 - 9);
     });
+    const show = id => { svg.dataset.on = id; spots.forEach(s => s.classList.toggle('on', s.dataset.spot === id)); };
+    let n = 0, timer;
+    const run = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(order[++n % order.length]), 3600); };
+    size(); document.fonts?.ready.then(size); addEventListener('resize', size);
+    show(order[0]);
+    spots.forEach(s => ['pointerenter', 'focus'].forEach(ev => s.addEventListener(ev, () => { clearInterval(timer); n = order.indexOf(s.dataset.spot); show(s.dataset.spot); })));
+    svg.addEventListener('pointerleave', run); svg.addEventListener('focusout', run);
+    new IntersectionObserver(([e]) => { svg.classList.toggle('away', !e.isIntersecting); e.isIntersecting ? run() : clearInterval(timer); }).observe(svg);
+  }
 
-    // Auto-advance slides
-    let slideInterval;
-    if (slideContainer) {
-        slideInterval = setInterval(nextSlide, 5000);
+  // ---------- reveals and photo panels ----------
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-r]').forEach(e => io.observe(e));
+  const panels = $$('.panel');
+  panels.forEach(p => ['pointerenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => panels.forEach(x => x.classList.toggle('on', x === p)))));
 
-        // Pause auto-advance on hover
-        slideContainer.addEventListener('mouseenter', () => {
-            clearInterval(slideInterval);
-        });
-
-        slideContainer.addEventListener('mouseleave', () => {
-            slideInterval = setInterval(nextSlide, 5000);
-        });
-
-        // Initialize slider
-        updateSlider();
-    }
-
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (!targetId || targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Form submission: only intercept if form has no action (keep client-side simulation for local forms)
-    document.querySelectorAll('.contact-form').forEach(form => {
-        form.addEventListener('submit', function (e) {
-            const action = form.getAttribute('action') || '';
-            if (!action || action.trim() === '' || action.trim() === '#') {
-                // no server action defined — simulate submission (legacy behavior)
-                e.preventDefault();
-                const submitBtn = this.querySelector('button[type="submit"]');
-                const originalText = submitBtn ? submitBtn.textContent : 'Submit';
-                if (submitBtn) { submitBtn.textContent = 'Sending...'; submitBtn.disabled = true; }
-
-                setTimeout(() => {
-                    alert('Thank you! Your quote request has been submitted. We will contact you within 24 hours.');
-                    this.reset();
-                    if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
-                }, 1500);
-            } else {
-                // form has an action — allow normal submission to server
-            }
-        });
-    });
-
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-        const navbar = document.querySelector('.navbar');
-        if (!navbar) return;
-        if (window.scrollY > 100) {
-            navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
-            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        } else {
-            navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        }
-    });
-
-    // Mobile nav toggle
-    const navToggle = document.querySelector('.nav-toggle');
-    const navRight = document.querySelector('.nav-right');
-    if (navToggle && navRight) {
-        navToggle.addEventListener('click', () => {
-            navRight.classList.toggle('open');
-            navToggle.classList.toggle('open');
-        });
-
-        // Close mobile menu when a link is clicked
-        navRight.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navRight.classList.remove('open');
-                navToggle.classList.remove('open');
-            });
-        });
-    }
-
-    // Expose controls for inline onclick attributes (prev/next buttons)
-    window.nextSlide = nextSlide;
-    window.prevSlide = prevSlide;
-    window.goToSlide = goToSlide;
-
-    // Service button handlers: navigate to the route in the button's data-url
-    document.querySelectorAll('.service-btn').forEach(btn => {
-        function handleButtonClick() {
-            const url = this.getAttribute('data-url');
-            if (url) window.location.href = url;
-        }
-
-        btn.addEventListener('click', handleButtonClick);
-
-        // Add touchstart for mobile devices
-        if ('ontouchstart' in window) {
-            btn.addEventListener('touchstart', handleButtonClick);
-        }
-
-        // keyboard accessibility: Enter or Space activates the button
-        btn.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                this.click();
-            }
-        });
-    });
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMain);
-} else {
-    initMain();
-}
-
-// Restart entrance animations so they play on every page visit (including bfcache restores)
-function restartEntranceAnimations() {
-    const animated = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-service-box, .hero-service-icon');
-    if (!animated || animated.length === 0) return;
-
-    animated.forEach(el => {
-        // clear inline animation to restart CSS animation
-        el.style.animation = 'none';
-        // force reflow
-        // eslint-disable-next-line no-unused-expressions
-        void el.offsetWidth;
-        // remove the override so the CSS animation plays again
-        el.style.animation = '';
-    });
-}
-
-// Run on first load or when DOM is ready
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    restartEntranceAnimations();
-} else {
-    document.addEventListener('DOMContentLoaded', restartEntranceAnimations);
-}
-
-// Handle pageshow to catch back/forward cache restores
-window.addEventListener('pageshow', function (event) {
-    // run on both persisted (bfcache) and normal show events
-    restartEntranceAnimations();
-});
-
-// --- Performance helpers: lazy-load images and sync desktop images to mobile ---
-function syncDesktopToMobileImages() {
-    try {
-        const desktopImgs = Array.from(document.querySelectorAll('.desktop-container img, .desktop-hero img, .desktop-top-bar img, .desktop-nav-bar img'));
-        const mobileImgs = Array.from(document.querySelectorAll('.mobile-container img, .mobile-hero img, .mobile-top-bar img, .mobile-nav-bar img'));
-
-        // Copy desktop srcs to mobile images by index (fallback to first desktop image)
-        if (desktopImgs.length && mobileImgs.length) {
-            mobileImgs.forEach((mImg, i) => {
-                const dImg = desktopImgs[i] || desktopImgs[0];
-                if (dImg && dImg.src) {
-                    mImg.src = dImg.src;
-                }
-            });
-        }
-
-        // Add lazy loading to non-critical images. Keep hero first image eager.
-        const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
-        heroSlides.forEach((img, idx) => {
-            img.loading = idx === 0 ? 'eager' : 'lazy';
-        });
-
-        document.querySelectorAll('img').forEach(img => {
-            if (!img.hasAttribute('loading')) img.loading = 'lazy';
-        });
-    } catch (err) {
-        // fail silently
-        // console.warn('Image sync error', err);
-    }
-}
-
-// Run on DOM ready and on bfcache restore
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncDesktopToMobileImages);
-} else {
-    syncDesktopToMobileImages();
-}
-window.addEventListener('pageshow', syncDesktopToMobileImages);
-
+  // ---------- quote form ----------
+  $('form.quote')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const msg = `Hello Tops Systems, I would like a quote.\n\nName: ${d.get('name')}\nService: ${d.get('service')}\nLocation: ${d.get('place')}${d.get('more') ? '\nDetails: ' + d.get('more') : ''}`;
+    if (e.submitter?.value === 'mail') location.href = `mailto:${valueOf('email')}?subject=${encodeURIComponent('Quote request: ' + d.get('service'))}&body=${encodeURIComponent(msg)}`;
+    else window.open(`https://wa.me/${intl(valueOf('phone1'))}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+})();

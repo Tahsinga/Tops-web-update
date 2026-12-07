@@ -1,0 +1,38 @@
+Photos from Unsplash (free for commercial use, https://unsplash.com/license).
+The recent project pictures are the site's own.
+
+cctv-1.jpg  https://images.unsplash.com/photo-1585206031650-9e9a7c87dcfe  white and black corded device
+cctv-2.jpg  https://images.unsplash.com/photo-1549109926-58f039549485  white surveillance camera hanging on wall
+cctv-3.jpg  https://images.unsplash.com/photo-1589935447067-5531094415d1  Two white security cameras mounted on a pole against a clear blue sky
+cctv-4.jpg  https://images.unsplash.com/photo-1614469422872-6e09d2569cc0  white and silver round device
+access-1.jpg  https://images.unsplash.com/photo-1697382608786-bcf4c113b86e  a key board mounted to a wall in a room
+access-2.jpg  https://images.unsplash.com/photo-1601602364439-591bc32e912e  black and gray digital device
+access-3.jpg  https://images.unsplash.com/photo-1627227702786-f3268b95f980  person holding black and white card
+access-4.jpg  https://images.unsplash.com/photo-1585079374502-415f8516dcc3  A glowing fingerprint on a dark circular scanner surface with concentric lines
+fence-1.jpg  https://images.unsplash.com/photo-1542573863806-efc9a2dee0c8  Warning electric sign during daytime
+fence-2.jpg  https://images.unsplash.com/photo-1667844227021-f5f5eb553b72  a tree branch with no leaves
+fence-3.jpg  https://images.unsplash.com/photo-1617246242221-c864cce2ead9  white and black wooden signage
+fence-4.jpg  https://images.unsplash.com/photo-1643934385330-c7ddd17bb903  a wire fence with a bunch of tools attached to it
+gate-1.jpg  https://images.unsplash.com/photo-1636466248026-eed6e6777f23  a wooden gate with flowers growing over it
+gate-2.jpg  https://images.unsplash.com/photo-1645005049035-c35644b627ba  a gated driveway with a house in the background
+gate-3.jpg  https://images.unsplash.com/photo-1788009145769-e278b44782ee  Two dark metal gates between white houses with orange roofs on a sunny street
+gate-4.jpg  https://images.unsplash.com/photo-1787672357817-0840af8debbf  Two green water tanks on metal stands behind a beige wall and gate
+vehicle-1.jpg  https://images.unsplash.com/photo-1634743556192-d19f0c69ff3a  a car dashboard with a gps device in the middle of it
+vehicle-2.jpg  https://images.unsplash.com/photo-1587813369290-091c9d432daf  A row of white vans parked in a lot in Mössingen, Germany
+vehicle-3.jpg  https://images.unsplash.com/photo-1621948535605-3742ebb4451b  black android smartphone on car dashboard
+vehicle-4.jpg  https://images.unsplash.com/photo-1619302820124-e3b9d8a7f686  white and brown rv trailer
+intercom-1.jpg  https://images.unsplash.com/photo-1521386455230-4ceaa25b72be  black and white wall sconce
+intercom-2.jpg  https://images.unsplash.com/photo-1520697830682-bbb6e85e2b0b  selective focus photography of lens
+intercom-3.jpg  https://images.unsplash.com/photo-1641853256879-bd786e77d852  a silver camera sitting on top of a metal pole
+intercom-4.jpg  https://images.unsplash.com/photo-1784916988722-25e996e23aa4  A doorbell button labeled &quot;heaven&quot; on a white wall
+starlink-1.jpg  https://images.unsplash.com/photo-1702843431695-68282d907e0f  a white surfboard sitting on top of a metal pole
+starlink-2.jpg  https://images.unsplash.com/photo-1756573346001-6c3ab30e837b  White satellite dish on a stand on rocks
+starlink-3.jpg  https://images.unsplash.com/photo-1723019430426-7ad0181cd56f  A chair sitting on top of a wooden deck
+starlink-4.jpg  https://images.unsplash.com/photo-1740825961434-e9287638592b  Two construction workers are taking a break
+mantrap-1.jpg  https://images.unsplash.com/photo-1706476746683-1222454323f7  a group of people walking around a building
+mantrap-2.jpg  https://images.unsplash.com/photo-1760020886524-62e160977067  Entrance gates with illuminated blue panels in a station
+mantrap-3.jpg  https://images.unsplash.com/photo-1667659360692-30640504b396  a glass door with a drawing on it
+mantrap-4.jpg  https://images.unsplash.com/photo-1724660583307-e7b0c5c5fcd9  An empty room with a lot of windows
+tech-1.jpg  https://images.unsplash.com/photo-1621905251918-48416bd8575a  man in brown and white plaid dress shirt and yellow hard hat holding black and orange
+house-1.jpg  https://images.unsplash.com/photo-1706164971302-e30c0640cc3b  a modern house with a pool in front of it
+hero.jpg  https://images.unsplash.com/photo-1621905252507-b35492cc74b4  (mirrored) person in a yellow hard hat

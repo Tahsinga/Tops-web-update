@@ -141,3 +141,5 @@ npm-debug.log
 
 # macOS stuff:
 .DS_Store
+# Admin password (hashed)
+data/admin.json

@@ -1,40 +1,43 @@
 const express = require('express');
-const cors = require('cors');
 const fs = require('fs-extra');
 const path = require('path');
 const multer = require('multer');
+const auth = require('./auth');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middleware
-app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '15mb' }));
 
-// Inject editor script into HTML responses so the in-browser editor is available
-// without modifying every HTML file. It only injects when the HTML doesn't
-// already include the editor script.
 app.use((req, res, next) => {
-  try {
-    if (req.path && req.path.endsWith('.html')) {
-      const filePath = path.join(__dirname, req.path);
-      if (fs.existsSync(filePath)) {
-        let html = fs.readFileSync(filePath, 'utf8');
-        if (!html.includes('/static/js/editor.js')) {
-          const injection = '\n<!-- Editor injection -->\n<script src="/static/js/editor.js"></script>\n';
-          html = html.replace('</body>', injection + '</body>');
-        }
-        res.set('Content-Type', 'text/html');
-        return res.send(html);
-      }
-    }
-  } catch (err) {
-    console.error('Editor injection error:', err);
-  }
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN' });
   next();
 });
 
-app.use(express.static('.')); // Serve static files
+// Admin login
+app.get('/api/session', (req, res) => res.set('Cache-Control', 'no-store').json({ admin: auth.isAdmin(req) }));
+app.use((req, res, next) => {
+  if (req.method === 'GET' || req.method === 'HEAD') return next();
+  if (!auth.sameSite(req)) return res.status(403).json({ error: 'Not allowed' });
+  if (req.path === '/api/login') {
+    const r = auth.login(req, req.body);
+    if (r.cookie) res.set('Set-Cookie', r.cookie);
+    return res.status(r.status).json({ success: r.status === 200, error: r.error });
+  }
+  if (req.path === '/api/logout') return res.set('Set-Cookie', auth.logoutCookie(req)).json({ success: true });
+  // Every other change needs an admin
+  if (!auth.isAdmin(req)) return res.status(401).json({ error: 'Please log in' });
+  next();
+});
+
+// Serve the pages and /static only
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  const file = auth.publicFile(req.path);
+  if (!file) return res.status(404).send('Not found');
+  res.sendFile(path.relative(__dirname, file), { root: __dirname }, err => { if (err && !res.headersSent) res.status(404).send('Not found'); });
+});
 
 // Ensure data directory exists
 const dataDir = path.join(__dirname, 'data');
@@ -53,7 +56,7 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({ storage });
+const upload = multer({ storage, limits: { fileSize: 15e6 }, fileFilter: (req, file, cb) => cb(null, auth.IMAGE.test(path.extname(file.originalname))) });
 
 // Routes
 

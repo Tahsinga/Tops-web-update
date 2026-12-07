@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
+const auth = require('./auth');
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
@@ -36,34 +36,45 @@ function saveSavedContent(data) {
 }
 
 // Helper to parse request body
-function parseBody(req, callback) {
-	let body = '';
+function parseBody(req, limit, callback) {
+	const chunks = [];
+	let size = 0;
 	req.on('data', chunk => {
-		body += chunk.toString();
+		size += chunk.length;
+		if (size > limit) req.destroy();
+		else chunks.push(chunk);
 	});
 	req.on('end', () => {
-		try {
-			callback(JSON.parse(body));
-		} catch (e) {
-			callback(null);
-		}
+		let data = null;
+		try { data = JSON.parse(Buffer.concat(chunks).toString()); } catch (e) { /* not JSON */ }
+		callback(data);
 	});
 }
 
+function sendJson(res, status, data, headers) {
+	res.writeHead(status, Object.assign({ 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, headers));
+	res.end(JSON.stringify(data));
+}
+
 const server = http.createServer((req, res) => {
-	const parsedUrl = url.parse(req.url, true);
-	const pathname = parsedUrl.pathname;
+	const pathname = req.url.split('?')[0];
 
-	// Enable CORS
-	res.setHeader('Access-Control-Allow-Origin', '*');
-	res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-	res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+	res.setHeader('X-Content-Type-Options', 'nosniff');
+	res.setHeader('X-Frame-Options', 'SAMEORIGIN');
 
-	// Handle OPTIONS requests
-	if (req.method === 'OPTIONS') {
-		res.writeHead(200);
-		res.end();
-		return;
+	// Admin login
+	if (pathname === '/api/session' && req.method === 'GET') return sendJson(res, 200, { admin: auth.isAdmin(req) });
+	if (req.method === 'POST') {
+		if (!auth.sameSite(req)) return sendJson(res, 403, { success: false, error: 'Not allowed' });
+		if (pathname === '/api/login') {
+			return parseBody(req, 1e4, (data) => {
+				const r = auth.login(req, data);
+				sendJson(res, r.status, { success: r.status === 200, error: r.error }, r.cookie && { 'Set-Cookie': r.cookie });
+			});
+		}
+		if (pathname === '/api/logout') return sendJson(res, 200, { success: true }, { 'Set-Cookie': auth.logoutCookie(req) });
+		// Every other change needs an admin
+		if (!auth.isAdmin(req)) return sendJson(res, 401, { success: false, error: 'Please log in' });
 	}
 
 	// API: Get saved content (return both flat mapping and `text` for backwards compatibility)
@@ -78,7 +89,7 @@ const server = http.createServer((req, res) => {
 
 	// API: Save content text
 	if (pathname === '/api/content/text' && req.method === 'POST') {
-		parseBody(req, (data) => {
+		parseBody(req, 15e6, (data) => {
 			if (data && data.id && data.content !== undefined) {
 				const saved = getSavedContent();
 				saved[data.id] = data.content;
@@ -115,22 +126,14 @@ const server = http.createServer((req, res) => {
 			fs.mkdirSync(uploadDir, { recursive: true });
 		}
 		
-		// Default filename with timestamp
-		const timestamp = Date.now();
-		const random = Math.random().toString(36).substr(2, 9);
-		let filename = `upload_${timestamp}_${random}`;
-		
-		// Try to extract filename from Content-Disposition header
-		const contentDisposition = req.headers['content-disposition'] || '';
-		const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
-		if (filenameMatch && filenameMatch[1]) {
-			const ext = path.extname(filenameMatch[1]);
-			filename = `upload_${timestamp}_${random}${ext}`;
-		}
-		
-		const filepath = path.join(uploadDir, filename);
-		const stream = fs.createWriteStream(filepath);
-		
+		const name = (req.headers['content-disposition'] || '').match(/filename="([^"]+)"/);
+		const ext = name ? path.extname(name[1]).toLowerCase() : '';
+		if (!auth.IMAGE.test(ext)) return sendJson(res, 400, { success: false, error: 'Only photos can be uploaded' });
+		if (!(Number(req.headers['content-length']) <= 15e6)) return sendJson(res, 413, { success: false, error: 'Photo is too large' });
+
+		const filename = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 11)}${ext}`;
+		const stream = fs.createWriteStream(path.join(uploadDir, filename));
+
 		req.pipe(stream);
 		stream.on('finish', () => {
 			res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -145,18 +148,11 @@ const server = http.createServer((req, res) => {
 	}
 
 	// Static file serving
-	let filePath = path.join(ROOT_DIR, pathname);
-
-	// Prevent directory traversal
-	if (!filePath.startsWith(ROOT_DIR)) {
-		res.writeHead(403, { 'Content-Type': 'text/plain' });
-		res.end('Forbidden');
+	const filePath = auth.publicFile(pathname);
+	if (!filePath) {
+		res.writeHead(404, { 'Content-Type': 'text/plain' });
+		res.end('Not found');
 		return;
-	}
-
-	// If requesting root, serve index.html
-	if (pathname === '/') {
-		filePath = path.join(ROOT_DIR, 'index.html');
 	}
 
 	// Check if file exists

@@ -34,18 +34,23 @@ npm run dev
 
 Open your browser and go to: `http://localhost:3001`
 
-## Admin Access
+## Admin
 
-- **Username**: `admin`
-- **Password**: `tops123`
+Click the lock icon in the menu (or "Admin login" in the footer). Set the password first:
 
-## How to Use
+- **On your computer:** run `npm run set-password`
+- **On your hosting:** add an environment variable `ADMIN_PASSWORD` (and `ADMIN_USERNAME` if you do not want `topssystems`), then restart
 
-1. **Login**: Click the "Admin" button in the navigation and login with the credentials above
-2. **Edit Text**: Click the ✏️ button next to any text element to edit it
-3. **Edit Images**: Click the 🖼️ button next to any image to upload a new one
-4. **Save Changes**: Click "💾 Save" for text or "✔️ Upload" for images
-5. **Reset**: Use the "Reset All Changes" button to restore original content
+- **This page**: turn on edit mode, then click any text or photo to change it
+- **Projects**: add, edit, reorder or delete projects
+- **Services**: show or hide a service
+
+The server checks the password and every change. A login lasts 12 hours, and changing the password logs everyone out.
+
+## Changing the pages
+
+The `.html` files are generated. Edit `pages-src/pages.js` (text, menu, footer) or `pages-src/scene.js` (home page drawing), then run `npm run build`.
+Photos are in `static/images/web`, with sources in `CREDITS.txt`.
 
 ## Technical Details
 

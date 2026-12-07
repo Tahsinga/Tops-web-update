@@ -4,7 +4,9 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "build": "node pages-src/pages.js",
+    "set-password": "node set-password.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
