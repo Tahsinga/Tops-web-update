@@ -5,7 +5,7 @@ const path = require('path');
 const scene = require('./scene');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://topssystems.com/';
+const SITE = 'https://topsystems.co.zw/';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 // t('h2', 'home-title', 'Text') makes an element the admin can edit. img() does the same for photos.
