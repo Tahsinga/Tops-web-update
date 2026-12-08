@@ -234,6 +234,10 @@ textarea{resize:vertical}
 .footer li{padding:4px 0;overflow-wrap:anywhere}
 .footer li a{text-decoration:none}
 .footer li a:hover{color:var(--sun)}
+.f-act{display:none}
+.f-wa{background:#128c4b;color:#fff}
+.f-contact li{display:flex;gap:12px}
+.f-contact i{flex:none;width:1.2em;line-height:1.7;text-align:center;font-size:.95em;color:#8fb0ff}
 .footer-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid rgb(255 255 255/.18);font-size:.95rem}
 .footer-end button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#128c4b;color:#fff;font-size:1.9rem;text-decoration:none;box-shadow:0 6px 18px rgb(16 29 64/.3);transition:transform .3s var(--ease);animation:pop .6s 1.2s var(--ease) both}
@@ -286,13 +290,34 @@ textarea{resize:vertical}
 .gallery .ph:first-child{grid-column:1/-1}
 }
 @media(max-width:560px){
-.feats,.two,.footer-grid{grid-template-columns:minmax(0,1fr)}
+.feats,.two{grid-template-columns:minmax(0,1fr)}
 .quote .btn{width:100%}
 .cards{grid-template-columns:minmax(0,1fr);gap:10px}
 .four .lead{grid-column:auto}
 .card{min-height:0;padding:22px}
 .card h3{margin-top:18px}
 .other .mo{flex-basis:100%}
+}
+/* footer on phones */
+@media(max-width:700px){
+.footer{padding:44px 18px 100px}
+.footer-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 20px}
+.footer-grid>:first-child,.f-contact{grid-column:1/-1}
+.f-contact{order:1;padding:6px 18px;border-radius:var(--r);background:#20262f}
+.f-contact h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.f-services{order:2}
+.f-company{order:3}
+.f-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.f-act .btn{padding-inline:10px}
+.footer h2{margin-bottom:6px;font-size:1.15rem}
+.footer li{padding:0}
+.footer li>a{display:flex;align-items:center;min-height:44px;line-height:1.25}
+.f-contact li{align-items:center;min-height:54px;padding:6px 0;line-height:1.35}
+.f-contact li+li{border-top:1px solid rgb(255 255 255/.1)}
+.f-contact i{font-size:1.05rem}
+.f-contact li>a{flex:1;color:#fff;font-weight:600;font-size:clamp(.92rem,4.6vw,1.06rem)}
+.footer-end{flex-direction:column;align-items:center;gap:4px;margin-top:28px;text-align:center}
+.footer-end button{min-height:44px;padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}

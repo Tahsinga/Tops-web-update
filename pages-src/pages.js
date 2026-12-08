@@ -85,10 +85,11 @@ const footer = `
 <footer class="footer">
   <div class="wrap footer-grid">
     <div><a class="brand" href="/"><img src="/static/images/logo.png" alt="" width="38" height="38"><span>Tops Systems</span></a>
-      ${t('p', 'footer-about', 'Camera installations, security systems and Starlink for homes and businesses.')}</div>
-    <div><h2>Services</h2><ul>${[...services, starlink].map(s => `<li data-service="${s.id}"><a href="/${s.id}.html">${s.name}</a></li>`).join('')}</ul></div>
-    <div><h2>Company</h2><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/#projects">Projects</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
-    <div><h2>Contact</h2><ul><li>${call(1)}</li><li>${call(2)}</li><li>${mail}</li><li>${t('span', 'address', 'Flo Petroleum, WRMC+XMJ, Masvingo')}</li><li>${t('span', 'hours', 'Monday to Friday, 8am to 6pm')}</li></ul></div>
+      ${t('p', 'footer-about', 'Camera installations, security systems and Starlink for homes and businesses.')}
+      <div class="f-act"><a class="btn btn-sun" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} Call us</a><a class="btn f-wa" data-link="wa:phone1" href="https://wa.me/263772675634" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div></div>
+    <div class="f-services"><h2>Services</h2><ul>${[...services, starlink].map(s => `<li data-service="${s.id}"><a href="/${s.id}.html">${s.name}</a></li>`).join('')}</ul></div>
+    <div class="f-company"><h2>Company</h2><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/#projects">Projects</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+    <div class="f-contact"><h2>Contact</h2><ul><li>${icon('phone')}${call(1)}</li><li>${icon('phone')}${call(2)}</li><li>${icon('envelope')}${mail}</li><li>${icon('map-marker-alt')}${t('span', 'address', 'Flo Petroleum, WRMC+XMJ, Masvingo')}</li><li>${icon('clock')}${t('span', 'hours', 'Monday to Friday, 8am to 6pm')}</li></ul></div>
   </div>
   <div class="wrap footer-end"><p>&copy; <span data-year>2026</span> Tops Systems. All rights reserved.</p><button type="button" data-admin-login>Admin login</button></div>
 </footer>
