@@ -145,7 +145,6 @@ function page(file, title, desc, body, o = {}) {
 <meta name="theme-color" content="#14181f">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/static/favicon.ico"><link rel="icon" type="image/png" href="/static/images/logo.png"><link rel="apple-touch-icon" href="/static/images/logo.png">
-<link rel="manifest" href="/static/manifest.json">
 <meta property="og:site_name" content="Tops Systems"><meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}static/images/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
