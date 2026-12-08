@@ -51,16 +51,16 @@
     layProjects();
   };
 
-  // The first three projects show (one large, two beside it); the button opens six more at a time.
-  const FIRST = 3, STEP = 6, moreBtn = $('#more-projects');
+  // The first six projects show (one large, two beside it, three below); the button opens three more at a time.
+  const TOP = 3, FIRST = 6, STEP = 3, moreBtn = $('#more-projects');
   let showing = FIRST;
   function layProjects() {
-    const all = $$('.project', grid), open = all.slice(0, showing), odd = Math.max(0, open.length - FIRST) % 3;
+    const all = $$('.project', grid), open = all.slice(0, showing), odd = Math.max(0, open.length - TOP) % 3;
     all.forEach((f, i) => {
       f.hidden = i >= showing;
-      f.classList.toggle('first', i === 0 && open.length >= FIRST);
+      f.classList.toggle('first', i === 0 && open.length >= TOP);
       // Six columns. A last row of one or two projects is stretched so there is never a gap.
-      f.style.setProperty('--span', open.length < FIRST ? 6 / open.length : i === 0 ? 4 : i >= open.length - odd ? 6 / odd : 2);
+      f.style.setProperty('--span', open.length < TOP ? 6 / open.length : i === 0 ? 4 : i >= open.length - odd ? 6 / odd : 2);
     });
     const done = showing >= all.length;
     moreBtn.hidden = all.length <= FIRST;
