@@ -37,6 +37,7 @@ section{padding:clamp(60px,8vw,112px) var(--pad)}
 /* menu */
 .nav{position:sticky;top:0;z-index:50;padding:0 var(--pad);background:var(--ink);color:#fff}
 .nav>.wrap{display:flex;align-items:center;justify-content:space-between;min-height:70px}
+.brand img{flex:none}
 .brand{display:inline-flex;align-items:center;gap:12px;font:800 1.15rem/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;text-decoration:none}
 .nav .brand{flex:1}
 .nav nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px)}
