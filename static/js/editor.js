@@ -134,7 +134,7 @@
   const tabs = [['page', 'pen', 'This page'], ['projects', 'images', 'Projects'], ['services', 'th-large', 'Services']];
   const openPanel = t => { if (t) tab = t; panel.inert = false; panel.classList.add('open'); draw(); };
   const closePanel = () => { panel.classList.remove('open'); panel.inert = true; };
-  const setEdit = v => { if (!v && editing) finish(true); document.documentElement.classList.toggle('a-edit', v); sessionStorage.setItem('adminEdit', v ? '1' : ''); };
+  const setEdit = v => { if (!v && editing) finish(true); document.documentElement.classList.toggle('a-edit', v); if (v) $$('details').forEach(d => { d.open = true; }); sessionStorage.setItem('adminEdit', v ? '1' : ''); };
   const toggle = (id, label, checked, onchange) => el('label', { className: 'a-switch', htmlFor: id }, el('span', {}, label), el('input', { id, type: 'checkbox', checked, onchange }));
 
   async function saveProjects(list, msg) {

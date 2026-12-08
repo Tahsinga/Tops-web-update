@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const scene = require('./scene');
+const copy = require('./copy');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://topsystems.co.zw/';
@@ -206,6 +207,15 @@ ${whyBlock}
 ${contactBlock()}
 ${map}`, { cls: 'home' });
 
+const story = s => `
+<section class="story"><div class="wrap story-grid">${t('h2', `${s.id}-story`, copy[s.id].title, 'data-r')}<div data-r>${copy[s.id].story.map((x, i) => t('p', `${s.id}-story${i}`, x)).join('')}</div></div></section>`;
+const uses = s => `
+<section class="uses"><div class="wrap"><h2 data-r>Where it works best</h2><div class="uses-grid">${copy[s.id].uses.map(([h, x], i) => `<div data-r style="--i:${i}">${t('h3', `${s.id}-use${i}`, h)}${t('p', `${s.id}-use${i}-text`, x)}</div>`).join('')}</div></div></section>`;
+const steps = (id, install) => `
+<section class="steps"><div class="wrap"><h2 data-r>How it works with us</h2><ol>${[['Tell us what you need', 'Call, WhatsApp or use the form. Tell us where the property is and what worries you most.'], ['We look and advise', 'We check the property, explain your options and give you a clear quote.'], ['We install', install], ['We show you how to use it', 'Before we leave, we test everything with you and answer your questions. You can call us if you need help later.']].map(([h, x], i) => `<li data-r style="--i:${i}">${t('h3', `step${i}`, h)}${t('p', i === 2 ? `${id}-step2-text` : `step${i}-text`, x)}</li>`).join('')}</ol></div></section>`;
+const faq = s => `
+<section class="faq"><div class="wrap story-grid"><div data-r><h2>Common questions</h2><p>Not answered here? <a class="more" href="#quote">Ask us</a></p></div><div data-r>${copy[s.id].faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${t('span', `${s.id}-q${i}`, q)}${icon('plus')}</summary>${t('p', `${s.id}-a${i}`, a)}</details>`).join('')}</div></div></section>`;
+
 const detail = s => page(s.id + '.html', `${s.name} in Zimbabwe | Tops Systems`, `${s.lead} Installed by Tops Systems in Masvingo and Harare.`, `
 <section class="top">
   <div class="top-text wrap">${homeBtn}${t('h1', `${s.id}-title`, s.name)}${t('p', `${s.id}-lead`, s.lead)}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div></div>
@@ -215,7 +225,11 @@ const detail = s => page(s.id + '.html', `${s.name} in Zimbabwe | Tops Systems`,
   <div class="card lead" data-r>${t('h2', `${s.id}-what`, 'What you get')}${t('p', `${s.id}-body`, s.body)}</div>${s.features.map(([ic, h, x], i) => `
   <div class="card" data-r style="--i:${(i + 1) % 3}">${icon(ic)}${t('h3', `${s.id}-f${i}`, h)}${t('p', `${s.id}-f${i}-text`, x)}</div>`).join('')}
 </div></section>
+${story(s)}
 <section class="gallery"><div class="wrap">${[2, 3, 4].map((n, i) => `<div class="ph" data-r style="--i:${i}">${img(`${s.id}-p${n}`, `${pic(s)}-${n}`, s.alts[n - 1])}</div>`).join('')}</div></section>
+${uses(s)}
+${steps(s.id, copy[s.id].install)}
+${faq(s)}
 <section class="services other"><div class="wrap"><div class="head" data-r><h2>Goes well with</h2></div><div class="mosaic even">${services.concat(starlink).filter(x => x.id !== s.id).slice(0, 3).map((x, i) => tile(x, '', i)).join('')}</div></div></section>
 ${contactBlock(s.name)}`);
 [...services, starlink, mantrap].forEach(detail);
@@ -223,8 +237,10 @@ ${contactBlock(s.name)}`);
 const plain = (key, h, p, f, alt) => `<section class="top short"><div class="top-photo">${img(key + '-photo', f, alt, 'fetchpriority="high"')}</div><div class="top-text wrap">${homeBtn}${t('h1', key + '-title', h)}${t('p', key + '-lead', p)}</div></section>`;
 page('services.html', 'Security and Starlink Services | Tops Systems Zimbabwe', 'CCTV, electric fences, gates, access control, vehicle tracking, intercoms and Starlink installation.', `
 ${plain('services-page', 'Services', 'Security and internet for homes and businesses, installed by one team.', 'house-1', 'Modern home lit up at dusk')}
+<section class="story first"><div class="wrap story-grid">${t('h2', 'services-intro', 'One team for the whole property', 'data-r')}<div data-r>${t('p', 'services-intro0', 'Security works best in layers. A fence slows people down, cameras show you what is happening, and a gate and intercom let you decide who comes in. When one team installs all of it, the parts work together.')}${t('p', 'services-intro1', 'You do not have to do everything at once. Many people start with cameras or an automatic gate and add the rest later. We plan the first job so the next one is easy.')}${t('p', 'services-intro2', 'We work on homes, shops, offices, schools, farms and building sites. Choose a service below to read how it works, where it fits and what other customers usually ask.')}</div></div></section>
 <section class="services"><div class="wrap">${mosaic()}</div></section>
 <section class="sky"><div class="sky-photo" data-r>${img('starlink-home', 'starlink-1', 'Starlink dish on a roof')}</div><div class="sky-text"><div data-r>${t('h2', 'starlink-title', 'Fast internet, wherever you are')}${t('p', 'starlink-text', 'Complete Starlink setup and configuration by certified technicians.')}</div>${feats(starlink)}</div></section>
+${steps('services', 'We fit, wire and set up the equipment neatly, and test it before we finish.')}
 ${contactBlock()}`);
 page('about.html', 'About Tops Systems | Security Installers in Masvingo, Zimbabwe', 'Tops Systems installs cameras, security systems and Starlink for homes and businesses from its base in Masvingo.', `
 <section class="top"><div class="top-text wrap">${homeBtn}${t('h1', 'about-title', 'Security and internet, done by one team')}${t('p', 'about-lead', 'We are based in Masvingo and install for homes and businesses there, in Harare and beyond.')}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a></div></div><div class="top-photo">${img('about-photo', 'tech-1', 'Technician working on an outdoor electrical box', 'fetchpriority="high"')}</div></section>
