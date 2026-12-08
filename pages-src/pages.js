@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const scene = require('./scene');
 const copy = require('./copy');
+const art = require('./art');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://topsystems.co.zw/';
@@ -12,7 +13,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // t('h2', 'home-title', 'Text') makes an element the admin can edit. img() does the same for photos.
 const t = (tag, key, text, attrs = '') => `<${tag} data-edit="${key}"${attrs && ' ' + attrs}>${esc(text)}</${tag}>`;
 const img = (key, file, alt, attrs = 'loading="lazy"') => `<img data-img="${key}" src="/static/images/web/${file}.jpg" alt="${esc(alt)}" ${attrs}>`;
-// The home headline: each sentence lights up in turn, each word rises in. main.js does the same for a headline saved in the admin.
+// Page headlines: each word rises in, and on the home page each sentence lights up in turn. main.js does the same for a headline saved in the admin.
 const headline = (key, text) => { let w = 0; const all = text.match(/[^.!?]+[.!?]*/g); return `<h1 data-edit="${key}" class="say" style="--n:${all.length}">${all.map((s, i) => `<span style="--s:${i}">${s.trim().split(/\s+/).map(x => `<b style="--w:${w++}">${esc(x)}</b>`).join(' ')}</span>`).join(' ')}</h1>`; };
 const icon = n => `<i class="fas fa-${n}" aria-hidden="true"></i>`;
 const tel = n => t('span', `phone${n}`, n === 1 ? '0772 675 634' : '0712 071 615');
@@ -220,8 +221,8 @@ const faq = s => `
 
 const detail = s => page(s.id + '.html', `${s.name} in Zimbabwe | Tops Systems`, `${s.lead} Installed by Tops Systems in Masvingo and Harare.`, `
 <section class="top">
-  <div class="top-text wrap">${homeBtn}${t('h1', `${s.id}-title`, s.name)}${t('p', `${s.id}-lead`, s.lead)}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div></div>
-  <div class="top-photo">${img(`${s.id}-p1`, pic(s) + '-1', s.alts[0], 'fetchpriority="high"')}</div>
+  <div class="top-text wrap">${homeBtn}${headline(`${s.id}-title`, s.name)}${t('p', `${s.id}-lead`, s.lead)}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div></div>
+  <div class="top-photo">${img(`${s.id}-p1`, pic(s) + '-1', s.alts[0], 'fetchpriority="high"')}</div>${art(s.id)}
 </section>
 <section class="what"><div class="wrap cards${s.features.length < 5 ? ' four' : ''}">
   <div class="card lead" data-r>${t('h2', `${s.id}-what`, 'What you get')}${t('p', `${s.id}-body`, s.body)}</div>${s.features.map(([ic, h, x], i) => `
@@ -236,7 +237,7 @@ ${faq(s)}
 ${contactBlock(s.name)}`);
 [...services, starlink, mantrap].forEach(detail);
 
-const plain = (key, h, p, f, alt) => `<section class="top short"><div class="top-photo">${img(key + '-photo', f, alt, 'fetchpriority="high"')}</div><div class="top-text wrap">${homeBtn}${t('h1', key + '-title', h)}${t('p', key + '-lead', p)}</div></section>`;
+const plain = (key, h, p, f, alt) => `<section class="top short"><div class="top-photo">${img(key + '-photo', f, alt, 'fetchpriority="high"')}</div>${art(key.replace('-page', ''))}<div class="top-text wrap">${homeBtn}${headline(key + '-title', h)}${t('p', key + '-lead', p)}</div></section>`;
 page('services.html', 'Security and Starlink Services | Tops Systems Zimbabwe', 'CCTV, electric fences, gates, access control, vehicle tracking, intercoms and Starlink installation.', `
 ${plain('services-page', 'Services', 'Security and internet for homes and businesses, installed by one team.', 'house-1', 'Modern home lit up at dusk')}
 <section class="story first"><div class="wrap story-grid">${t('h2', 'services-intro', 'One team for the whole property', 'data-r')}<div data-r>${t('p', 'services-intro0', 'Security works best in layers. A fence slows people down, cameras show you what is happening, and a gate and intercom let you decide who comes in. When one team installs all of it, the parts work together.')}${t('p', 'services-intro1', 'You do not have to do everything at once. Many people start with cameras or an automatic gate and add the rest later. We plan the first job so the next one is easy.')}${t('p', 'services-intro2', 'We work on homes, shops, offices, schools, farms and building sites. Choose a service below to read how it works, where it fits and what other customers usually ask.')}</div></div></section>
@@ -245,7 +246,7 @@ ${plain('services-page', 'Services', 'Security and internet for homes and busine
 ${steps('services', 'We fit, wire and set up the equipment neatly, and test it before we finish.')}
 ${contactBlock()}`);
 page('about.html', 'About Tops Systems | Security Installers in Masvingo, Zimbabwe', 'Tops Systems installs cameras, security systems and Starlink for homes and businesses from its base in Masvingo.', `
-<section class="top"><div class="top-text wrap">${homeBtn}${t('h1', 'about-title', 'Security and internet, done by one team')}${t('p', 'about-lead', 'We are based in Masvingo and install for homes and businesses there, in Harare and beyond.')}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a></div></div><div class="top-photo">${img('about-photo', 'tech-1', 'Technician working on an outdoor electrical box', 'fetchpriority="high"')}</div></section>
+<section class="top"><div class="top-text wrap">${homeBtn}${headline('about-title', 'Security and internet, done by one team')}${t('p', 'about-lead', 'We are based in Masvingo and install for homes and businesses there, in Harare and beyond.')}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a></div></div><div class="top-photo">${img('about-photo', 'tech-1', 'Technician working on an outdoor electrical box', 'fetchpriority="high"')}</div>${art('about')}</section>
 ${whyBlock}
 <section class="services"><div class="wrap"><div class="head" data-r>${t('h2', 'services-title', 'Protect it. Connect it.')}${t('p', 'services-text', 'Cameras, fences, gates and Starlink, installed and set up for you.')}</div>${mosaic()}</div></section>
 ${contactBlock()}${map}`);
