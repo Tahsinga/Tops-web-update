@@ -177,6 +177,8 @@ const server = http.createServer((req, res) => {
 			'.svg': 'image/svg+xml',
 			'.webp': 'image/webp',
 			'.ico': 'image/x-icon',
+			'.txt': 'text/plain',
+			'.xml': 'application/xml',
 			'.woff': 'font/woff',
 			'.woff2': 'font/woff2',
 			'.ttf': 'font/ttf',

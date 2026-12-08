@@ -64,6 +64,8 @@ function publicFile(pathname) {
 	let p;
 	try { p = decodeURIComponent(pathname); } catch { return null; }
 	if (p === '/') p = '/index.html';
+	// Search engines look for these at the top of the site
+	if (['/robots.txt', '/sitemap.xml', '/favicon.ico'].includes(p)) p = '/static' + p;
 	if (p.includes('\0')) return null;
 	const file = path.join(ROOT, p);
 	const rel = path.relative(ROOT, file).split(path.sep);

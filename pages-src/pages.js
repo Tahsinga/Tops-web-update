@@ -71,7 +71,18 @@ const projects = [
 const pic = s => s.img || s.id;
 
 // ---------- shared pieces ----------
-const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } });
+const search = {
+  cctv: ['CCTV Installation in Masvingo and Harare, Zimbabwe', 'CCTV camera installation for homes, shops and farms in Masvingo, Harare and beyond. Night vision, phone viewing and backup power. Call 0772 675 634 for a free quote.'],
+  electric_fence: ['Electric Fence Installation in Masvingo and Harare, Zimbabwe', 'Electric fence installation for homes, businesses and farms in Zimbabwe, with alarm, battery backup and warning signs. Call 0772 675 634 for a free quote.'],
+  gate_automation: ['Gate Automation and Gate Motors in Masvingo and Harare', 'Automatic sliding and swing gates installed in Masvingo, Harare and beyond. Gate motors, remotes, keypads and battery backup. Call 0772 675 634 for a free quote.'],
+  access_control: ['Access Control and Fingerprint Locks in Zimbabwe', 'Fingerprint, card and PIN access control for offices, schools, clinics and homes in Masvingo, Harare and beyond. Call 0772 675 634 for a free quote.'],
+  vehicle_tracking: ['Vehicle Tracking and GPS Car Trackers in Zimbabwe', 'GPS trackers fitted to cars, trucks and company fleets in Masvingo, Harare and beyond. See your vehicle live on your phone. Call 0772 675 634 for a free quote.'],
+  video_audio_intercom: ['Video Intercom and Gate Intercom Installation, Zimbabwe', 'Video and audio intercoms for homes, flats and offices in Masvingo, Harare and beyond. See visitors before you open. Call 0772 675 634 for a free quote.'],
+  starlink: ['Starlink Installation in Masvingo and Harare, Zimbabwe', 'Starlink installers in Masvingo, Harare and beyond. Dish mounting, cabling, Wi-Fi setup and testing for homes, farms and businesses. Call 0772 675 634.'],
+  mantrap: ['Mantrap Door Systems in Zimbabwe', 'Mantrap security doors for banks, server rooms and high-value stores in Zimbabwe. One person through at a time. Call 0772 675 634 for a free quote.'],
+};
+
+const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: 'topsystems.co.zw', url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
 
 const nav = `
 <a class="skip" href="#main">Skip to content</a>
@@ -144,12 +155,13 @@ function page(file, title, desc, body, o = {}) {
 <meta name="robots" content="${o.noindex ? 'noindex' : 'index, follow'}">
 <meta name="theme-color" content="#14181f">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="/static/favicon.ico"><link rel="icon" type="image/png" href="/static/images/logo.png"><link rel="apple-touch-icon" href="/static/images/logo.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/static/images/logo.png"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/static/images/logo.png">
 <meta property="og:site_name" content="Tops Systems"><meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}static/images/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${schema}</script>
+<script type="application/ld+json">${schema}</script>${o.schema ? `
+<script type="application/ld+json">${JSON.stringify(o.schema)}</script>` : ''}
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Figtree:wght@400..700&display=swap">
@@ -177,13 +189,13 @@ const whyBlock = `
   <div class="panels" data-r>${why.map(([f, h, p], i) => `<div class="panel${i ? '' : ' on'}" tabindex="0">${img(`why-${i}`, f, h)}<div>${t('h3', `why-${i}-name`, h)}${t('p', `why-${i}-text`, p)}</div></div>`).join('')}</div>
 </div></section>`;
 
-page('index.html', 'Tops Systems | CCTV, Security and Starlink Installation in Zimbabwe', 'CCTV, electric fences, gate automation, access control, vehicle tracking and Starlink, installed for homes and businesses in Masvingo and Harare.', `
+page('index.html', 'Tops Systems | CCTV, Electric Fence and Starlink Installers in Zimbabwe', 'CCTV cameras, electric fences, automatic gates, vehicle tracking and Starlink installed in Masvingo, Harare and beyond. Call 0772 675 634 for a free quote.', `
 <section class="hero" id="home">
   ${img('hero-photo', 'hero', 'Technician in a yellow hard hat beside an outdoor electrical box', 'class="hero-photo" fetchpriority="high"')}
   <div class="wrap"><div class="hero-text">
     ${t('p', 'hero-line', 'Security and Starlink installers in Masvingo', 'class="line"')}
     ${headline('hero-title', 'Safe property. Fast internet. One team.')}
-    ${t('p', 'hero-text', 'Tops Systems protects and connects homes and businesses in Masvingo, Harare and beyond.')}
+    ${t('p', 'hero-text', 'CCTV, electric fences, gates and Starlink for homes and businesses in Masvingo, Harare and beyond.')}
     <div class="row"><a class="btn btn-sun" href="#services">See our services ${icon('arrow-down')}</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div>
   </div></div>
 </section>
@@ -218,7 +230,7 @@ const steps = (id, install) => `
 const faq = s => `
 <section class="faq"><div class="wrap story-grid"><div data-r><h2>Common questions</h2><p>Not answered here? <a class="more" href="#quote">Ask us</a></p></div><div data-r>${copy[s.id].faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${t('span', `${s.id}-q${i}`, q)}${icon('plus')}</summary>${t('p', `${s.id}-a${i}`, a)}</details>`).join('')}</div></div></section>`;
 
-const detail = s => page(s.id + '.html', `${s.name} in Zimbabwe | Tops Systems`, `${s.lead} Installed by Tops Systems in Masvingo and Harare.`, `
+const detail = s => page(s.id + '.html', `${search[s.id][0]} | Tops Systems`, search[s.id][1], `
 <section class="top">
   <div class="top-text wrap">${homeBtn}${headline(`${s.id}-title`, s.name)}${t('p', `${s.id}-lead`, s.lead)}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div></div>
   <div class="top-photo">${img(`${s.id}-p1`, pic(s) + '-1', s.alts[0], 'fetchpriority="high"')}</div>${art(s.id)}
@@ -233,11 +245,14 @@ ${uses(s)}
 ${steps(s.id, copy[s.id].install)}
 ${faq(s)}
 <section class="services other"><div class="wrap"><div class="head" data-r><h2>Goes well with</h2></div><div class="mosaic even">${services.concat(starlink).filter(x => x.id !== s.id).slice(0, 3).map((x, i) => tile(x, '', i)).join('')}</div></div></section>
-${contactBlock(s.name)}`);
+${contactBlock(s.name)}`, { schema: [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: search[s.id][1], url: `${SITE}${s.id}.html`, provider: { '@id': SITE + '#business' }, areaServed: { '@type': 'Country', name: 'Zimbabwe' } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', ''], ['Services', 'services.html'], [s.name, s.id + '.html']].map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + f })) },
+] });
 [...services, starlink, mantrap].forEach(detail);
 
 const plain = (key, h, p, f, alt) => `<section class="top short"><div class="top-photo">${img(key + '-photo', f, alt, 'fetchpriority="high"')}</div>${art(key.replace('-page', ''))}<div class="top-text wrap">${homeBtn}${headline(key + '-title', h)}${t('p', key + '-lead', p)}</div></section>`;
-page('services.html', 'Security and Starlink Services | Tops Systems Zimbabwe', 'CCTV, electric fences, gates, access control, vehicle tracking, intercoms and Starlink installation.', `
+page('services.html', 'Security Systems and Starlink Services in Zimbabwe | Tops Systems', 'CCTV, electric fences, gate motors, access control, vehicle tracking, intercoms and Starlink, installed by one team in Masvingo, Harare and beyond.', `
 ${plain('services-page', 'Services', 'Security and internet for homes and businesses, installed by one team.', 'house-1', 'Modern home lit up at dusk')}
 <section class="story first"><div class="wrap story-grid">${t('h2', 'services-intro', 'One team for the whole property', 'data-r')}<div data-r>${t('p', 'services-intro0', 'Security works best in layers. A fence slows people down, cameras show you what is happening, and a gate and intercom let you decide who comes in. When one team installs all of it, the parts work together.')}${t('p', 'services-intro1', 'You do not have to do everything at once. Many people start with cameras or an automatic gate and add the rest later. We plan the first job so the next one is easy.')}${t('p', 'services-intro2', 'We work on homes, shops, offices, schools, farms and building sites. Choose a service below to read how it works, where it fits and what other customers usually ask.')}</div></div></section>
 <section class="services"><div class="wrap">${mosaic()}</div></section>
@@ -249,9 +264,16 @@ page('about.html', 'About Tops Systems | Security Installers in Masvingo, Zimbab
 ${whyBlock}
 <section class="services"><div class="wrap"><div class="head" data-r>${t('h2', 'services-title', 'Protect it. Connect it.')}${t('p', 'services-text', 'Cameras, fences, gates and Starlink, installed and set up for you.')}</div>${mosaic()}</div></section>
 ${contactBlock()}${map}`);
-page('contact.html', 'Contact Tops Systems | Masvingo, Zimbabwe', 'Call 0772 675 634 or send a message for a free quote on CCTV, security or Starlink.', `
+page('contact.html', 'Contact Tops Systems | Security Company in Masvingo, Zimbabwe', 'Call or WhatsApp 0772 675 634 for a free quote on CCTV, electric fences, gates or Starlink. Visit us at Flo Petroleum, Masvingo. Monday to Friday, 8am to 6pm.', `
 ${plain('contact-page', 'Contact', 'Call, message or drop in. Quotes are free.', 'hero', 'Technician in a yellow hard hat')}
 ${contactBlock()}${map}`);
 page('quote_sent.html', 'Thank you | Tops Systems', 'Your quote request has been received.', `
 <section class="top short thanks"><div class="top-text wrap"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg><h1>Thank you</h1><p>Your quote request has been received. We will contact you shortly.</p><div class="row"><a class="btn btn-sun" href="/">Back to home</a></div></div></section>`, { noindex: true });
 console.log('Pages written.');
+
+// The list of pages for Google. Served at /sitemap.xml
+fs.writeFileSync(path.join(ROOT, 'static/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', 'services.html', ...[...services, starlink].map(s => s.id + '.html'), 'about.html', 'contact.html'].map(f => `<url><loc>${SITE}${f}</loc></url>`).join('\n')}
+</urlset>
+`);
