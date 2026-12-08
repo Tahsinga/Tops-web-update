@@ -48,7 +48,39 @@
       return f;
     }));
     $('#projects').hidden = !list.length;
+    layProjects();
   };
+
+  // The first three projects show (one large, two beside it); the button opens six more at a time.
+  const FIRST = 3, STEP = 6, moreBtn = $('#more-projects');
+  let showing = FIRST;
+  function layProjects() {
+    const all = $$('.project', grid), open = all.slice(0, showing), odd = Math.max(0, open.length - FIRST) % 3;
+    all.forEach((f, i) => {
+      f.hidden = i >= showing;
+      f.classList.toggle('first', i === 0 && open.length >= FIRST);
+      // Six columns. A last row of one or two projects is stretched so there is never a gap.
+      f.style.setProperty('--span', open.length < FIRST ? 6 / open.length : i === 0 ? 4 : i >= open.length - odd ? 6 / odd : 2);
+    });
+    const done = showing >= all.length;
+    moreBtn.hidden = all.length <= FIRST;
+    moreBtn.classList.toggle('up', done);
+    $('span', moreBtn).textContent = done ? 'Show fewer' : 'See more projects';
+  }
+  if (grid) {
+    layProjects();
+    moreBtn.addEventListener('click', () => {
+      const all = $$('.project', grid), from = showing;
+      if (showing >= all.length) { showing = FIRST; layProjects(); $('#projects').scrollIntoView(); return; }
+      showing += STEP;
+      layProjects();
+      all.slice(from, showing).forEach((f, i) => {
+        f.classList.add('in', 'pop');
+        f.style.setProperty('--n', i);
+        f.addEventListener('animationend', () => f.classList.remove('pop'), { once: true });
+      });
+    });
+  }
   TOPS.renderHidden = ids => {
     $$('[data-service]').forEach(e => { e.hidden = ids.includes(e.dataset.service); });
     // With a service hidden the mosaic would have a hole, so its tiles share each row instead.

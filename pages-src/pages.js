@@ -200,6 +200,7 @@ page('index.html', 'Tops Systems | CCTV, Security and Starlink Installation in Z
   <div class="project-grid" id="project-grid">${projects.map(([f, h, p]) => `
     <figure class="project" data-r><img loading="lazy" src="/static/images/web/${f}.jpg" alt="${esc(h)}"><figcaption><h3>${esc(h)}</h3><p>${esc(p)}</p></figcaption></figure>`).join('')}
   </div>
+  <div class="project-more"><button class="btn btn-dark" type="button" id="more-projects" aria-controls="project-grid" hidden><span>See more projects</span> ${icon('arrow-down')}</button></div>
 </div></section>
 ${whyBlock}
 ${contactBlock()}
