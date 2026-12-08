@@ -93,6 +93,7 @@
     if (editing?.e === e) return;
     if (editing) finish(true);
     editing = { e, before: e.textContent };
+    if (e.matches('.say')) e.textContent = editing.before; // plain text is easier to type in
     e.contentEditable = 'true'; e.classList.add('a-editing'); e.focus();
     tools.hidden = false; place();
   }

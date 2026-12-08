@@ -12,6 +12,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // t('h2', 'home-title', 'Text') makes an element the admin can edit. img() does the same for photos.
 const t = (tag, key, text, attrs = '') => `<${tag} data-edit="${key}"${attrs && ' ' + attrs}>${esc(text)}</${tag}>`;
 const img = (key, file, alt, attrs = 'loading="lazy"') => `<img data-img="${key}" src="/static/images/web/${file}.jpg" alt="${esc(alt)}" ${attrs}>`;
+// The home headline: each sentence lights up in turn, each word rises in. main.js does the same for a headline saved in the admin.
+const headline = (key, text) => { let w = 0; const all = text.match(/[^.!?]+[.!?]*/g); return `<h1 data-edit="${key}" class="say" style="--n:${all.length}">${all.map((s, i) => `<span style="--s:${i}">${s.trim().split(/\s+/).map(x => `<b style="--w:${w++}">${esc(x)}</b>`).join(' ')}</span>`).join(' ')}</h1>`; };
 const icon = n => `<i class="fas fa-${n}" aria-hidden="true"></i>`;
 const tel = n => t('span', `phone${n}`, n === 1 ? '0772 675 634' : '0712 071 615');
 const call = n => `<a data-link="tel:phone${n}" href="tel:${n === 1 ? '+263772675634' : '+263712071615'}">${tel(n)}</a>`;
@@ -180,7 +182,7 @@ page('index.html', 'Tops Systems | CCTV, Security and Starlink Installation in Z
   ${img('hero-photo', 'hero', 'Technician in a yellow hard hat beside an outdoor electrical box', 'class="hero-photo" fetchpriority="high"')}
   <div class="wrap"><div class="hero-text">
     ${t('p', 'hero-line', 'Security and Starlink installers in Masvingo', 'class="line"')}
-    ${t('h1', 'hero-title', 'Safe property. Fast internet. One team.')}
+    ${headline('hero-title', 'Safe property. Fast internet. One team.')}
     ${t('p', 'hero-text', 'Tops Systems protects and connects homes and businesses in Masvingo, Harare and beyond.')}
     <div class="row"><a class="btn btn-sun" href="#services">See our services ${icon('arrow-down')}</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div>
   </div></div>

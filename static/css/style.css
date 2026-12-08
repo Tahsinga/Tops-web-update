@@ -67,6 +67,23 @@ section{padding:clamp(60px,8vw,112px) var(--pad)}
 .hero-text>:nth-child(2),.top-text>:nth-child(2){animation-delay:.12s}
 .hero-text>:nth-child(3),.top-text>:nth-child(3){animation-delay:.24s}
 .hero-text>:nth-child(4){animation-delay:.36s}
+/* home headline, photo and buttons in motion; nothing here changes the layout */
+.hero .hero-photo{transform-origin:68% 0;translate:var(--x,0%);transition:translate 1.4s var(--ease);animation:arrive 2.4s var(--ease) both,drift 16s 2.4s ease-in-out infinite alternate}
+@keyframes arrive{from{transform:scale(1.22)}to{transform:scale(1.04)}}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-text>.say{animation:none}
+.say b{display:inline-block;font-weight:inherit;animation:word .9s calc(.15s + var(--w)*.11s) var(--ease) backwards}
+@keyframes word{from{transform:translateY(105%);clip-path:inset(-10% -10% 105%)}to{transform:none;clip-path:inset(-10% -10% -25%)}}
+.say span{animation:lit calc(var(--n)*2.4s) calc(1.8s + var(--s)*2.4s) ease-in-out infinite}
+@keyframes lit{0%,36%,100%{color:#fff}7%,28%{color:var(--sun)}}
+.hero-text>.say+p{animation-delay:.75s}
+.hero-text>.row{animation:none}
+.hero .row .btn{animation:rise .8s .95s var(--ease) backwards}
+.hero .row .btn+.btn{animation-delay:1.07s}
+.hero .fa-arrow-down{animation:nod 2.2s 2.4s ease-in-out infinite}
+@keyframes nod{0%,55%,100%{transform:none}28%{transform:translateY(5px)}}
+.hero .fa-phone{animation:call 4.8s 3s infinite}
+@keyframes call{0%,16%,100%{transform:none}3%,9%{transform:rotate(-16deg)}6%,12%{transform:rotate(16deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 /* animated property */
 .tour{padding:clamp(56px,7vw,96px) 0 0;color:#fff;background:linear-gradient(#1b50cf 0,#2560dd 34%,#6d9ff4 62%,#ffdca3 84%)}

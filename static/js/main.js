@@ -93,9 +93,25 @@
     const [kind, key] = a.dataset.link.split(':'), v = valueOf(key);
     if (v) a.href = kind === 'tel' ? 'tel:+' + intl(v) : kind === 'wa' ? 'https://wa.me/' + intl(v) : 'mailto:' + v;
   });
+  // Splits the home headline into sentences and words so they can be animated (same markup as pages.js)
+  function say(h) {
+    const all = h.textContent.match(/[^.!?]+[.!?]*/g) || [];
+    let w = 0;
+    h.style.setProperty('--n', all.length);
+    h.replaceChildren(...all.flatMap((s, i) => {
+      const line = document.createElement('span');
+      line.style.setProperty('--s', i);
+      s.trim().split(/\s+/).forEach((x, k) => {
+        const b = document.createElement('b');
+        b.style.setProperty('--w', w++); b.textContent = x;
+        line.append(...(k ? [' ', b] : [b]));
+      });
+      return i ? [' ', line] : [line];
+    }));
+  }
   TOPS.ready = fetch('/api/content').then(r => r.json()).then(data => {
     TOPS.saved = data.text || {};
-    $$('[data-edit]').forEach(e => { const v = TOPS.saved[PRE + 't:' + e.dataset.edit]; if (typeof v === 'string') { e.dataset.original ??= e.textContent; e.textContent = v; } });
+    $$('[data-edit]').forEach(e => { const v = TOPS.saved[PRE + 't:' + e.dataset.edit]; if (typeof v === 'string') { e.dataset.original ??= e.textContent; if (e.textContent !== v) { e.textContent = v; if (e.matches('.say')) say(e); } } });
     $$('[data-img]').forEach(e => { const v = safeImg(TOPS.saved[PRE + 'i:' + e.dataset.img]); if (v) e.src = v; });
     if (TOPS.saved[PRE + 'projects'] || TOPS.saved['projects-grid-desktop']) TOPS.renderProjects(TOPS.projects());
     TOPS.renderHidden(TOPS.hidden());
@@ -110,6 +126,13 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
   $$('nav a', nav).forEach(a => { if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current', 'page'); });
   $$('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });
+
+  // ---------- home photo follows the mouse a little ----------
+  const hero = $('.hero');
+  if (hero && !calm && matchMedia('(hover:hover) and (min-width:921px)').matches) {
+    hero.addEventListener('pointermove', e => hero.style.setProperty('--x', (.5 - e.clientX / innerWidth) * 2 + '%'));
+    hero.addEventListener('pointerleave', () => hero.style.setProperty('--x', '0%'));
+  }
 
   // ---------- hero tour: each stop plays its own animation ----------
   const svg = $('.scene');
