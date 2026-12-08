@@ -82,12 +82,12 @@ const search = {
   mantrap: ['Mantrap Door Systems in Zimbabwe', 'Mantrap security doors for banks, server rooms and high-value stores in Zimbabwe. One person through at a time. Call 0772 675 634 for a free quote.'],
 };
 
-const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: 'topsystems.co.zw', url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
+const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: ['Tops Security Systems', 'topsystems.co.zw'], url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
 
 const nav = `
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><img src="/static/images/logo.png" alt="" width="38" height="38"><span>Tops Systems</span></a>
+  <a class="brand" href="/"><img src="/static/images/logo.png" alt="" width="46" height="46"><span><b>Tops</b> Security Systems</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
   <nav id="menu" aria-label="Main">
     <a href="/">Home</a><a href="/services.html">Services</a><a href="/starlink.html">Starlink</a><a href="/#projects">Projects</a><a href="/about.html">About</a><a href="/contact.html">Contact</a>
@@ -99,7 +99,7 @@ const nav = `
 const footer = `
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div><a class="brand" href="/"><img src="/static/images/logo.png" alt="" width="38" height="38"><span>Tops Systems</span></a>
+    <div><a class="brand" href="/"><img src="/static/images/logo.png" alt="" width="46" height="46"><span><b>Tops</b> Security Systems</span></a>
       ${t('p', 'footer-about', 'Camera installations, security systems and Starlink for homes and businesses.')}
       <div class="f-act"><a class="btn btn-sun" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} Call us</a><a class="btn f-wa" data-link="wa:phone1" href="https://wa.me/263772675634" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></div></div>
     <div class="f-services"><h2>Services</h2><ul>${[...services, starlink].map(s => `<li data-service="${s.id}"><a href="/${s.id}.html">${s.name}</a></li>`).join('')}</ul></div>
@@ -153,7 +153,7 @@ function page(file, title, desc, body, o = {}) {
 <meta name="google-site-verification" content="AauHZt-ZnMuaYqfJzleC9lSejo5CXVjUlEnbmJ7Hokg">
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${o.noindex ? 'noindex' : 'index, follow'}">
-<meta name="theme-color" content="#14181f">
+<meta name="theme-color" content="#0b0d0a">
 <link rel="canonical" href="${url}">
 <link rel="icon" type="image/png" sizes="512x512" href="/static/images/logo.png"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/static/images/logo.png">
 <meta property="og:site_name" content="Tops Systems"><meta property="og:type" content="website">
@@ -203,7 +203,7 @@ page('index.html', 'Tops Systems | CCTV, Electric Fence and Starlink Installers 
   <div class="head" data-r>${t('h2', 'services-title', 'Protect it. Connect it.')}${t('p', 'services-text', 'Cameras, fences, gates and Starlink, installed and set up for you.')}</div>
   ${mosaic()}
 </div></section>
-<section class="tour"><div class="wrap head">${t('h2', 'tour-title', 'See it all at one property')}${t('p', 'tour-text', 'Choose a yellow dot to read about that part.')}</div>
+<section class="tour"><div class="wrap head">${t('h2', 'tour-title', 'See it all at one property')}${t('p', 'tour-text', 'Choose a green dot to read about that part.')}</div>
   ${scene}
 </section>
 <section class="sky" id="starlink">

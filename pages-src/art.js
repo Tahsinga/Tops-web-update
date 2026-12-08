@@ -1,5 +1,5 @@
 // The moving line drawing at the top of each inner page. The movement is in style.css under "line drawings".
-// Classes: ln = draws itself in, y = yellow, f = dark fill, yf = yellow fill.
+// Classes: ln = draws itself in, y = green, f = dark fill, yf = green fill.
 const ln = (d, c = '') => `<path class="ln${c && ' ' + c}" pathLength="1" d="${d}"/>`;
 const svg = (id, body) => `<svg class="art art-${id}" viewBox="0 0 400 320" aria-hidden="true">${body}</svg>`;
 
