@@ -7,7 +7,7 @@ const copy = require('./copy');
 const art = require('./art');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://topsystems.co.zw/';
+const SITE = 'https://topssystems.co.zw/';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 // t('h2', 'home-title', 'Text') makes an element the admin can edit. img() does the same for photos.
@@ -82,7 +82,7 @@ const search = {
   mantrap: ['Mantrap Door Systems in Zimbabwe', 'Mantrap security doors for banks, server rooms and high-value stores in Zimbabwe. One person through at a time. Call 0772 675 634 for a free quote.'],
 };
 
-const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: ['Tops Security Systems', 'topsystems.co.zw'], url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
+const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: ['Tops Security Systems', 'topssystems.co.zw', 'topsystems.co.zw'], url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
 
 const nav = `
 <a class="skip" href="#main">Skip to content</a>
