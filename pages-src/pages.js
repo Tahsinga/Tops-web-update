@@ -82,7 +82,7 @@ const search = {
   mantrap: ['Mantrap Door Systems in Zimbabwe', 'Mantrap security doors for banks, server rooms and high-value stores in Zimbabwe. One person through at a time. Call 0772 675 634 for a free quote.'],
 };
 
-const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: ['Tops Security Systems', 'topssystems.co.zw', 'topsystems.co.zw'], url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Professional camera installations, Starlink connectivity and security solutions in Zimbabwe.', url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
+const schema = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tops Systems', alternateName: ['Tops Security Systems', 'topssystems.co.zw', 'topsystems.co.zw'], url: SITE }, { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE + '#business', name: 'Tops Systems', description: 'Security company in Masvingo, Zimbabwe: CCTV cameras, electric fences, gate automation, access control, vehicle tracking, intercoms and Starlink installation.', slogan: 'Safe property. Fast internet. One team.', knowsAbout: ['Security company', 'Security systems', 'Home security', 'Business security', 'Farm security', 'CCTV installation', 'Electric fences', 'Gate automation', 'Access control', 'Vehicle tracking', 'Intercoms', 'Starlink installation'], url: SITE, logo: SITE + 'static/images/logo.png', image: SITE + 'static/images/og-image.png', telephone: ['+263772675634', '+263712071615'], email: 'topssystems1@gmail.com', openingHours: 'Mo-Fr 08:00-18:00', address: { '@type': 'PostalAddress', streetAddress: 'Flo Petroleum, WRMC+XMJ', addressLocality: 'Masvingo', addressCountry: 'ZW' }, areaServed: [{ '@type': 'City', name: 'Masvingo' }, { '@type': 'City', name: 'Harare' }], geo: { '@type': 'GeoCoordinates', latitude: '-20.0650273', longitude: '30.8216485' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Security and connectivity services', itemListElement: [...services, starlink].map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.lead } })) } }]);
 
 const nav = `
 <a class="skip" href="#main">Skip to content</a>
@@ -189,11 +189,14 @@ const whyBlock = `
   <div class="panels" data-r>${why.map(([f, h, p], i) => `<div class="panel${i ? '' : ' on'}" tabindex="0">${img(`why-${i}`, f, h)}<div>${t('h3', `why-${i}-name`, h)}${t('p', `why-${i}-text`, p)}</div></div>`).join('')}</div>
 </div></section>`;
 
-page('index.html', 'Tops Systems | CCTV, Electric Fence and Starlink Installers in Zimbabwe', 'CCTV cameras, electric fences, automatic gates, vehicle tracking and Starlink installed in Masvingo, Harare and beyond. Call 0772 675 634 for a free quote.', `
+const securityBlock = `
+<section class="story"><div class="wrap story-grid">${t('h2', 'company-title', 'A security company in Masvingo you can call', 'data-r')}<div data-r>${t('p', 'company0', 'Tops Systems is a security company based in Masvingo, Zimbabwe. We install security systems for homes, shops, offices, schools, clinics, farms and factories in Masvingo, Harare and across the country.')}${t('p', 'company1', 'As one security company for the whole property, we fit CCTV cameras, electric fences, automatic gates, access control, video intercoms, mantrap doors and vehicle tracking. We plan the security layout with you, install it neatly and show you how to use it.')}${t('p', 'company2', 'Looking for home security, business security or farm security? Call or WhatsApp 0772 675 634 for a free security assessment and quote.')}</div></div></section>`;
+
+page('index.html', 'Tops Systems | Security Company in Masvingo and Harare, Zimbabwe', 'Tops Systems is a security company in Masvingo, Zimbabwe. CCTV cameras, electric fences, gate motors, access control, vehicle tracking and Starlink. Call 0772 675 634 for a free quote.', `
 <section class="hero" id="home">
   ${img('hero-photo', 'hero', 'Technician in a yellow hard hat beside an outdoor electrical box', 'class="hero-photo" fetchpriority="high"')}
   <div class="wrap"><div class="hero-text">
-    ${t('p', 'hero-line', 'Security and Starlink installers in Masvingo', 'class="line"')}
+    ${t('p', 'hero-line', 'Security company and Starlink installers in Masvingo', 'class="line"')}
     ${headline('hero-title', 'Safe property. Fast internet. One team.')}
     ${t('p', 'hero-text', 'CCTV, electric fences, gates and Starlink for homes and businesses in Masvingo, Harare and beyond.')}
     <div class="row"><a class="btn btn-sun" href="#services">See our services ${icon('arrow-down')}</a><a class="btn btn-ghost" data-link="tel:phone1" href="tel:+263772675634">${icon('phone')} ${tel(1)}</a></div>
@@ -218,6 +221,7 @@ page('index.html', 'Tops Systems | CCTV, Electric Fence and Starlink Installers 
   <div class="project-more"><button class="btn btn-dark" type="button" id="more-projects" aria-controls="project-grid" hidden><span>See more projects</span> ${icon('arrow-down')}</button></div>
 </div></section>
 ${whyBlock}
+${securityBlock}
 ${contactBlock()}
 ${map}`, { cls: 'home' });
 
@@ -252,16 +256,17 @@ ${contactBlock(s.name)}`, { schema: [
 [...services, starlink, mantrap].forEach(detail);
 
 const plain = (key, h, p, f, alt) => `<section class="top short"><div class="top-photo">${img(key + '-photo', f, alt, 'fetchpriority="high"')}</div>${art(key.replace('-page', ''))}<div class="top-text wrap">${homeBtn}${headline(key + '-title', h)}${t('p', key + '-lead', p)}</div></section>`;
-page('services.html', 'Security Systems and Starlink Services in Zimbabwe | Tops Systems', 'CCTV, electric fences, gate motors, access control, vehicle tracking, intercoms and Starlink, installed by one team in Masvingo, Harare and beyond.', `
+page('services.html', 'Security Services and Security Systems in Zimbabwe | Tops Systems', 'Security services from a Masvingo security company: CCTV, electric fences, gate motors, access control, vehicle tracking, intercoms and Starlink, installed by one team in Masvingo, Harare and beyond.', `
 ${plain('services-page', 'Services', 'Security and internet for homes and businesses, installed by one team.', 'house-1', 'Modern home lit up at dusk')}
 <section class="story first"><div class="wrap story-grid">${t('h2', 'services-intro', 'One team for the whole property', 'data-r')}<div data-r>${t('p', 'services-intro0', 'Security works best in layers. A fence slows people down, cameras show you what is happening, and a gate and intercom let you decide who comes in. When one team installs all of it, the parts work together.')}${t('p', 'services-intro1', 'You do not have to do everything at once. Many people start with cameras or an automatic gate and add the rest later. We plan the first job so the next one is easy.')}${t('p', 'services-intro2', 'We work on homes, shops, offices, schools, farms and building sites. Choose a service below to read how it works, where it fits and what other customers usually ask.')}</div></div></section>
 <section class="services"><div class="wrap">${mosaic()}</div></section>
 <section class="sky"><div class="sky-photo" data-r>${img('starlink-home', 'starlink-1', 'Starlink dish on a roof')}</div><div class="sky-text"><div data-r>${t('h2', 'starlink-title', 'Fast internet, wherever you are')}${t('p', 'starlink-text', 'Complete Starlink setup and configuration by certified technicians.')}</div>${feats(starlink)}</div></section>
 ${steps('services', 'We fit, wire and set up the equipment neatly, and test it before we finish.')}
 ${contactBlock()}`);
-page('about.html', 'About Tops Systems | Security Installers in Masvingo, Zimbabwe', 'Tops Systems installs cameras, security systems and Starlink for homes and businesses from its base in Masvingo.', `
+page('about.html', 'About Tops Systems | Security Company in Masvingo, Zimbabwe', 'Tops Systems is a security company in Masvingo, Zimbabwe, installing CCTV, electric fences, gates and Starlink for homes, businesses and farms.', `
 <section class="top"><div class="top-text wrap">${homeBtn}${headline('about-title', 'Security and internet, done by one team')}${t('p', 'about-lead', 'We are based in Masvingo and install for homes and businesses there, in Harare and beyond.')}<div class="row"><a class="btn btn-sun" href="#quote">Get a free quote</a></div></div><div class="top-photo">${img('about-photo', 'tech-1', 'Technician working on an outdoor electrical box', 'fetchpriority="high"')}</div>${art('about')}</section>
 ${whyBlock}
+${securityBlock}
 <section class="services"><div class="wrap"><div class="head" data-r>${t('h2', 'services-title', 'Protect it. Connect it.')}${t('p', 'services-text', 'Cameras, fences, gates and Starlink, installed and set up for you.')}</div>${mosaic()}</div></section>
 ${contactBlock()}${map}`);
 page('contact.html', 'Contact Tops Systems | Security Company in Masvingo, Zimbabwe', 'Call or WhatsApp 0772 675 634 for a free quote on CCTV, electric fences, gates or Starlink. Visit us at Flo Petroleum, Masvingo. Monday to Friday, 8am to 6pm.', `
